@@ -1,0 +1,48 @@
+{ den, ... }:
+{
+  den.hosts.x86_64-linux.desktop-1 = {
+
+  };
+
+  den.aspects.desktop-1 = {
+
+    nixos =
+      { pkgs, ... }:
+      {
+        imports = [ ./_hw/desktop-1.nix ];
+        boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest-zen4;
+
+        # nixpkgs.config.allowUnfree = true;
+        boot.loader.grub.enable = false;
+        boot.loader.systemd-boot.enable = true;
+        boot.loader.efi.canTouchEfiVariables = true;
+      };
+
+    includes = with den.aspects; [
+      den.default
+      system.kernel
+      system.swap
+
+      system.graphics.nvidia
+      system.desktop.themes.darkcold
+      system.desktop.xdg
+      system.flatpak
+      system.compatibility
+      system.python
+
+      system.desktop.xfce
+      software.browsers
+      software.editors
+      software.tools
+      software.torrent
+      software.social
+      software.image
+      software.media
+      software.gaming
+      software.ai
+      software.re
+      #  system.audio.alc897
+
+    ];
+  };
+}
