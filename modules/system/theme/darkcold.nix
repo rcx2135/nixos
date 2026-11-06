@@ -23,50 +23,19 @@
     provides.to-users.homeManager =
       { pkgs, ... }:
       let
-        src = pkgs.fetchFromGitHub {
-          owner = "originalseed";
-          repo = "darkcold";
-          rev = "v5.1.0";
-          hash = "sha256-oxj+9MP1yYqyVzcc9YkEHJhNYxO0fDOmzKJfsqfSqjs=";
-        };
+        # Source: https://github.com/originalseed/darkcold/tree/v5.1.0
+        src = ../../../resources/darkcold/darkcold;
 
         darkcold = pkgs.runCommand "darkcold-theme" { } ''
           mkdir -p $out/share/themes/DarkCold
           cp -r ${src}/. $out/share/themes/DarkCold/
         '';
 
-        kvdarkcold = pkgs.fetchFromGitHub {
-          owner = "originalseed";
-          repo = "kvdarkcold";
-          rev = "6d0bdcbbaea2822ee6f021ba6b6a766caf997f77";
-          hash = "sha256-P2XwrQcWF9GbQuaO3KwL3LtG0+ZCyTQA9amzxK/soK4=";
-        };
+        # Source: https://github.com/originalseed/kvdarkcold/tree/6d0bdcbbaea2822ee6f021ba6b6a766caf997f77
+        kvdarkcold = ../../../resources/darkcold/kvdarkcold;
 
-        # Resolve OpenDesktop's expiring download links, then verify the archive hash.
-        fetchOpenDesktop =
-          {
-            id,
-            name,
-            hash,
-          }:
-          pkgs.fetchurl {
-            inherit name hash;
-            url = "https://api.opendesktop.org/ocs/v1/content/download/${id}/1";
-            nativeBuildInputs = [ pkgs.libxml2 ];
-            downloadToTemp = true;
-            postFetch = ''
-              url=$(xmllint --xpath 'string(/ocs/data/content/downloadlink)' "$downloadedFile")
-              test -n "$url"
-              curl --fail --location --cacert ${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt \
-                --proto '=https' --proto-redir '=https' "$url" -o "$out"
-            '';
-          };
-
-        feketeSrc = fetchOpenDesktop {
-          id = "2049257";
-          name = "Fekete.tar.xz";
-          hash = "sha256-El0D03AVfLEnNUA5+nifcedRpuN/ec38sDPdBUdfEP8=";
-        };
+        # Source: https://api.opendesktop.org/ocs/v1/content/download/2049257/1 (Fekete.tar.xz)
+        feketeSrc = ../../../resources/darkcold/Fekete.tar.xz;
         fekete = pkgs.runCommand "fekete-icons" { nativeBuildInputs = [ pkgs.gtk3 ]; } ''
           mkdir -p $out/share/icons
           tar -xf ${feketeSrc} -C $out/share/icons
@@ -79,11 +48,8 @@
           gtk-update-icon-cache --ignore-theme-index "$theme"
         '';
 
-        obsidianSrc = fetchOpenDesktop {
-          id = "999984";
-          name = "Obsidian.tar.bz2";
-          hash = "sha256-PTj+h19v6ui3dy4Cz9pTD89mlHmAeRXNLBLBSdoXz7k=";
-        };
+        # Source: https://api.opendesktop.org/ocs/v1/content/download/999984/1 (Obsidian.tar.bz2)
+        obsidianSrc = ../../../resources/darkcold/Obsidian.tar.bz2;
         obsidian = pkgs.runCommand "obsidian-cursors" { } ''
           mkdir -p $out/share/icons
           tar -xf ${obsidianSrc} -C $out/share/icons

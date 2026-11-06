@@ -16,6 +16,7 @@
         boot.loader.grub.enable = false;
         boot.loader.systemd-boot.enable = true;
         boot.loader.efi.canTouchEfiVariables = true;
+        services.hardware.openrgb.enable = true;
       };
 
     includes = with den.aspects; [
