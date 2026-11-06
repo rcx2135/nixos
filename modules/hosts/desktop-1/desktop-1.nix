@@ -9,7 +9,7 @@
     nixos =
       { pkgs, ... }:
       {
-        imports = [ ./_hw/desktop-1.nix ];
+        imports = [ ./hardware.nix ];
         boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest-zen4;
 
         # nixpkgs.config.allowUnfree = true;

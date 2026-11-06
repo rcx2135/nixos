@@ -17,6 +17,11 @@
           extraCompatPackages = [
             pkgs.proton-ge-bin
           ];
+          extraPackages = with pkgs; [
+            webkitgtk_4_1
+            sqlite
+            gst_all_1.gst-plugins-base
+          ];
         };
 
         hardware.graphics.enable32Bit = true;

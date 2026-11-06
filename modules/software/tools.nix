@@ -6,6 +6,7 @@
         git
         wget
         tree
+        zip
         ripgrep
         unzip
         fastfetch

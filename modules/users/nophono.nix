@@ -1,4 +1,5 @@
-{ den, lib, ... }: {
+{ den, lib, ... }:
+{
   den.aspects.nophono = {
     includes = [
       den.batteries.host-aspects
@@ -12,6 +13,6 @@
       home.username = lib.mkDefault "nophono";
     };
 
-    user.extraGroups = [ "wheel"  ];
+    user.extraGroups = [ "wheel" ];
   };
 }

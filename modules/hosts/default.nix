@@ -1,10 +1,9 @@
-{ den, ... }: {
+{ den, ... }:
+{
   den.default = {
     includes = with den.aspects; [
 
-
-      	system.locale
-
+      system.locale
 
     ];
 
@@ -28,7 +27,10 @@
           options = "--delete-older-than 14d";
         };
 
-        settings.experimental-features = [ "nix-command" "flakes" ];
+        settings.experimental-features = [
+          "nix-command"
+          "flakes"
+        ];
       };
     };
 

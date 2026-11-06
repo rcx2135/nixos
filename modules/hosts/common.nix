@@ -1,4 +1,5 @@
-{ lib, ... }: {
+{ lib, pkgs, ... }:
+{
 
   den.schema.host = {
 
@@ -10,7 +11,7 @@
     };
   };
 
-  den.homes.x86_64-linux.nophono = {  };
+  den.homes.x86_64-linux.nophono = { };
 
   den.schema.user.classes = lib.mkDefault [ "homeManager" ];
 }
