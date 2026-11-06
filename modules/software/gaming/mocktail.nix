@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake-file.mocktail.url = "github:komaruworld/mocktail";
+  flake-file.inputs.mocktail.url = "github:komaruworld/mocktail";
 
   den.aspects.software.gaming.homeManager =
     { pkgs, ... }:
