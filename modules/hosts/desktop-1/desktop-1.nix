@@ -42,7 +42,8 @@
       software.gaming
       software.ai
       software.re
-      software.vpn
+      # software.vpn
+      software.cad
       #  system.audio.alc897
 
     ];
