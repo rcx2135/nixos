@@ -9,7 +9,15 @@
         zip
         ripgrep
         unzip
+        unrar-free
         fastfetch
+        yt-dlp
+
+        gnumake
+        pkgsCross.aarch64-multiplatform.stdenv.cc
+        (pkgsCross.mingwW64.stdenv.cc.override {
+          nixSupport.cc-ldflags = "-L${pkgsCross.mingwW64.windows.mcfgthreads}/lib";
+        })
 
         # nix shi
         comma
