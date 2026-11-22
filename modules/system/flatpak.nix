@@ -17,17 +17,9 @@
         ];
 
         update.auto.enable = true;
-        uninstallUnmanaged = true;
+        uninstallUnmanaged = false;
 
-        overrides = {
-          global = {
-            Context.sockets = [
-              "wayland"
-              "!x11"
-              "!fallback-x11"
-            ];
-          };
-        };
+
       };
     };
   };

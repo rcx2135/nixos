@@ -3,14 +3,16 @@
   flake-file.inputs.nixcord.url = "github:4evy/nixcord";
 
   den.aspects.software.social = {
-    nixos =
-      { user, ... }:
+    homeManager =
+      { ... }:
       {
-        imports = [ inputs.nixcord.nixosModules.nixcord ];
+        imports = [ inputs.nixcord.homeModules.nixcord ];
+
+
 
         programs.nixcord = {
           enable = true;
-          user = user.userName;
+
 
           discord.enable = false;
           vesktop.enable = true;

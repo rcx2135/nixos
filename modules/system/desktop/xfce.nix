@@ -1,15 +1,12 @@
+{ den, ... }:
 {
   den.aspects.system.desktop.xfce = {
+    includes = [ den.aspects.software.file.thunar ];
     nixos =
       { pkgs, ... }:
       {
         environment.systemPackages = [
           pkgs.xfce4-clipman-plugin
-          pkgs.xarchiver
-        ];
-        programs.thunar.enable = true;
-        programs.thunar.plugins = with pkgs; [
-          thunar-archive-plugin
         ];
         services.xserver.enable = true;
         services.xserver.desktopManager.xfce.enable = true;

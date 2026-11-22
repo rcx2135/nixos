@@ -1,4 +1,5 @@
-#shalalala slopcoded sihit temp
+#slopped up theme by astra, should be rewritten.
+# perhaps stop vendoring our own shit too   
 #xcfce only
 #
 { ... }:
@@ -71,6 +72,7 @@
         };
 
         home.pointerCursor = {
+          enable = true;
           name = "Obsidian";
           package = obsidian;
           size = 24;

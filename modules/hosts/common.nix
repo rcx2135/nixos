@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ lib, ... }:
 {
 
   den.schema.host = {
@@ -8,6 +8,7 @@
       isNormalUser = true;
       description = "nophono";
       classes = [ "homeManager" ];
+
     };
   };
 

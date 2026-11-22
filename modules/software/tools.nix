@@ -13,6 +13,8 @@
         fastfetch
         yt-dlp
 
+        nodejs_22
+
         gnumake
         pkgsCross.aarch64-multiplatform.stdenv.cc
         (pkgsCross.mingwW64.stdenv.cc.override {
@@ -35,6 +37,9 @@
         cmake
 
         ffmpeg
+        imagemagick
+
+        usbutils
 
       ];
     };

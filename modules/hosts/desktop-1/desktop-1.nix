@@ -30,8 +30,9 @@
       system.flatpak
       system.compatibility
       system.python
-
-      system.desktop.xfce
+      system.docker
+      # system.desktop.xfce
+      system.desktop.dwl
       software.browsers
       software.editors
       software.tools
@@ -41,7 +42,11 @@
       software.media
       software.gaming
       software.ai
+      software.mullvad
       software.re
+      software.obs
+      software.crypto
+      system.fido2
       # software.vpn
       software.cad
       #  system.audio.alc897
