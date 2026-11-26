@@ -11,6 +11,7 @@
         unzip
         unrar-free
         fastfetch
+        gh
         yt-dlp
 
         nodejs_22
@@ -33,8 +34,10 @@
         nixd
         nixfmt
 
+
         gcc
         cmake
+        meson
 
         ffmpeg
         imagemagick

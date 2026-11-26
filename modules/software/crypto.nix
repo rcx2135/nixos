@@ -4,6 +4,7 @@
     {
       environment.systemPackages = with pkgs; [
         bisq2
+        electrum
       ];
     };
 }
