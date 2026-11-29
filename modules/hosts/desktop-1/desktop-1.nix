@@ -11,8 +11,6 @@
         mode = "2560x1440@279.961Hz";
         pos = "1920 -230";
         hdr = "on";
-        scale = "1.25";
-        scale_filter = "smart";
       };
       "Microstep MSI MAG241C 0x000000F9" = {
         mode = "1920x1080@143.855Hz";
