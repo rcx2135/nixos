@@ -135,7 +135,7 @@
           };
         };
         wayland.windowManager.sway.config = {
-          terminal = lib.mkDefault "alacritty";
+          terminal = "alacritty";
           bars = [ { command = "waybar"; } ];
         };
         stylix.targets.librewolf.enable = false;
