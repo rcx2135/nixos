@@ -9,7 +9,7 @@
 
     nixos = {
       home-manager = {
-        # useGlobalPkgs = true;
+        useGlobalPkgs = true;
         useUserPackages = true;
         backupFileExtension = "hm-backup";
       };

@@ -2,10 +2,14 @@
 # perhaps stop vendoring our own shit too
 #xcfce only
 #
-{ ... }:
+{ den, ... }:
 
 {
   den.aspects.system.desktop.themes.darkcold-xfce = {
+
+    includes = with den.aspects; [
+      system.desktop.xfce
+    ];
 
     nixos =
       { pkgs, ... }:

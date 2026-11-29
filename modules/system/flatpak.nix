@@ -19,7 +19,6 @@
         update.auto.enable = true;
         uninstallUnmanaged = false;
 
-
       };
     };
   };

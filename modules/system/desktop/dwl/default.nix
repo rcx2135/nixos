@@ -1,7 +1,10 @@
 { den, ... }:
 {
   den.aspects.system.desktop.dwl = {
-    includes = [ den.aspects.software.file.thunar ];
+    includes = [
+      den.aspects.system.desktop.wayland
+      den.aspects.software.file.thunar
+    ];
     homeManager.programs.waybar = {
       enable = true;
       systemd.enable = true;
@@ -10,7 +13,10 @@
         position = "top";
         modules-left = [ "dwl/tags" ];
         modules-center = [ "dwl/window" ];
-        modules-right = [ "memory" "clock" ];
+        modules-right = [
+          "memory"
+          "clock"
+        ];
         "dwl/window".max-length = 70;
       };
     };
@@ -22,8 +28,7 @@
           patches = (old.patches or [ ]) ++ [ ./patches/ipc-0.9.patch ];
         });
 
-
-        environment.systemPackages = with pkgs; [ foot wmenu ];
+        environment.systemPackages = [ pkgs.foot ];
       };
   };
 }

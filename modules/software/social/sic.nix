@@ -1,7 +1,6 @@
 {
   den.aspects.software.social = {
 
-
     nixos =
       { pkgs, ... }:
       {

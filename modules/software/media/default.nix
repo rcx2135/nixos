@@ -1,4 +1,3 @@
-
 {
   den.aspects.software.media = {
 
@@ -45,7 +44,6 @@
       { pkgs, ... }:
       {
         environment.systemPackages = with pkgs; [
-
 
           (ncmpcpp.override { visualizerSupport = true; })
 

@@ -1,28 +1,18 @@
+{ den, ... }:
 {
   den.aspects.system.desktop.sway = {
+    includes = [ den.aspects.system.desktop.wayland ];
 
-    nixos =
-      { pkgs, ... }:
-      {
-        programs.sway = {
-          enable = true;
-          wrapperFeatures.gtk = true;
-
-        };
-
-        xdg.portal = {
-          enable = true;
-          wlr.enable = true;
-          extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
-        };
-
-      };
+    nixos.programs.sway = {
+      enable = true;
+      wrapperFeatures.gtk = true;
+      extraOptions = [ "--unsupported-gpu" ];
+    };
 
     homeManager =
       {
         pkgs,
         lib,
-        inputs,
         config,
         ...
       }:
@@ -30,20 +20,7 @@
         mod = config.wayland.windowManager.sway.config.modifier;
       in
       {
-        home.packages = with pkgs; [
-          swaylock
-          swayidle
-          swaybg
-          foot
-          wmenu
-          grim
-          slurp
-          satty
-          wl-clipboard
-        ];
-
-        services.cliphist.enable = true;
-        services.mako.enable = true;
+        home.packages = [ pkgs.foot ];
 
         wayland.windowManager.sway = {
           enable = true;
@@ -51,7 +28,7 @@
           # temp should move some of this to themes
           config = {
             modifier = "Mod4";
-            terminal = "foot";
+            terminal = lib.mkDefault "foot";
             menu = "wmenu-run";
 
             input."type:pointer" = {

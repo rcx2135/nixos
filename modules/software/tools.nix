@@ -34,7 +34,6 @@
         nixd
         nixfmt
 
-
         gcc
         cmake
         meson

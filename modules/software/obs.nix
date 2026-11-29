@@ -1,11 +1,14 @@
 {
-  den.aspects.software.obs.nixos =
+  den.aspects.software.obs.homeManager =
     { pkgs, ... }:
     {
-      environment.systemPackages = with pkgs; [
-        obs-studio
-
-
-      ];
+      programs.obs-studio = {
+        enable = true;
+        plugins = with pkgs.obs-studio-plugins; [
+          wlrobs
+          obs-pipewire-audio-capture
+          obs-vkcapture
+        ];
+      };
     };
 }

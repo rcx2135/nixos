@@ -13,6 +13,9 @@
       home.username = lib.mkDefault "nophono";
     };
 
-    user.extraGroups = [ "wheel" "docker" ];
+    user.extraGroups = [
+      "wheel"
+      "docker"
+    ];
   };
 }

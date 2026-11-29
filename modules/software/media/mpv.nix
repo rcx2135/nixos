@@ -1,6 +1,6 @@
 { den, ... }:
 {
- den.aspects.software.media = {
+  den.aspects.software.media = {
     includes = [
 
       (den.batteries.unfree [
@@ -17,7 +17,6 @@
         "libnvjitlink"
       ])
     ];
-
 
     nixos =
       { pkgs, ... }:
