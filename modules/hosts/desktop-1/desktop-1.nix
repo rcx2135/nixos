@@ -52,7 +52,7 @@
       system.docker
       # system.desktop.xfce
       # system.desktop.themes.darkcold-xfce
-      system.desktop.sway
+      (system.desktop.themes.minimal-sway or system.desktop.sway)
       software.browsers
       software.editors
       software.tools
@@ -62,6 +62,7 @@
       software.media
       software.gaming
       software.ai
+      software.git
       software.mullvad
       software.re
       software.obs

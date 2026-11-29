@@ -1,10 +1,3 @@
 {
-  den.aspects.software.terminals.alacritty =
-    { pkgs, ... }:
-    {
-      environment.systemPackages = with pkgs; [
-        alacritty
-
-      ];
-    };
+  den.aspects.software.terminals.alacritty.homeManager.programs.alacritty.enable = true;
 }

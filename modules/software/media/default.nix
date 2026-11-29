@@ -1,5 +1,11 @@
+{ den, ... }:
 {
   den.aspects.software.media = {
+    includes = [
+      (den.batteries.unfree [
+        "cuda_nvml_dev"
+      ])
+    ];
 
     homeManager =
       { config, ... }:

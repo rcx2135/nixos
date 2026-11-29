@@ -28,8 +28,9 @@
           # temp should move some of this to themes
           config = {
             modifier = "Mod4";
+            defaultWorkspace = "workspace number 1";
             terminal = lib.mkDefault "foot";
-            menu = "wmenu-run";
+            menu = lib.mkDefault "wmenu-run";
 
             input."type:pointer" = {
               accel_profile = "flat";
@@ -37,16 +38,16 @@
             };
 
             window = {
-              border = 0;
-              titlebar = false;
+              border = lib.mkDefault 0;
+              titlebar = lib.mkDefault false;
             };
             floating = {
-              border = 0;
-              titlebar = false;
+              border = lib.mkDefault 0;
+              titlebar = lib.mkDefault false;
             };
-            output."*".bg = "${../../../resources/wallpapers/nophono.png} fill";
+            output."*".bg = lib.mkDefault "${../../../resources/wallpapers/nophono.png} fill";
 
-            bars = [
+            bars = lib.mkDefault [
               {
                 position = "top";
                 statusCommand = "while date +'%Y-%m-%d %X NOPHONO CARES'; do sleep 1; done";

@@ -3,7 +3,6 @@
     { pkgs, ... }:
     {
       environment.systemPackages = with pkgs; [
-        git
         wget
         tree
         zip

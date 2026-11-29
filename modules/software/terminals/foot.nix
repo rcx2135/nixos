@@ -1,10 +1,3 @@
 {
-  den.aspects.software.terminals.foot =
-    { pkgs, ... }:
-    {
-      environment.systemPackages = with pkgs; [
-        foot
-
-      ];
-    };
+  den.aspects.software.terminals.foot.homeManager.programs.foot.enable = true;
 }
