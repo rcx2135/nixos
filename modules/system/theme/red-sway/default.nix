@@ -23,7 +23,7 @@
 
 
           # maybe hardcode palette instead of having it be calculated off image
-          image = ../../../../resources/wallpapers/1763262570466892.jpg;
+          image = ../../../../resources/wallpapers/1691482739176961.jpg;
         };
       };
 
