@@ -19,8 +19,11 @@
           enable = true;
           polarity = "dark";
           opacity.terminal = 0.85;
+          style = builtins.readFile ./style.css;
 
-          image = ../../../resources/wallpapers/1763262570466892.jpg; # maybe hardcode palette instead of having it be calculated off image
+
+          # maybe hardcode palette instead of having it be calculated off image
+          image = ../../../../resources/wallpapers/1763262570466892.jpg;
         };
       };
 
@@ -30,7 +33,6 @@
       {
         programs.waybar = {
           enable = true;
-
 
           settings.mainBar = {
             layer = "top";
