@@ -1,5 +1,4 @@
 #slopped up theme by astra, should be rewritten.
-# perhaps stop vendoring our own shit too
 #xcfce only
 #
 { den, ... }:
@@ -28,19 +27,42 @@
     provides.to-users.homeManager =
       { pkgs, ... }:
       let
-        # Source: https://github.com/originalseed/darkcold/tree/v5.1.0
-        src = ../../../resources/darkcold/darkcold;
+        src = pkgs.fetchFromGitHub {
+          owner = "originalseed";
+          repo = "darkcold";
+          rev = "055f6d777298d9d1668f185bebbd8bc8ab826457"; # v5.1.0
+          hash = "sha256-oxj+9MP1yYqyVzcc9YkEHJhNYxO0fDOmzKJfsqfSqjs=";
+        };
 
         darkcold = pkgs.runCommand "darkcold-theme" { } ''
           mkdir -p $out/share/themes/DarkCold
           cp -r ${src}/. $out/share/themes/DarkCold/
         '';
 
-        # Source: https://github.com/originalseed/kvdarkcold/tree/6d0bdcbbaea2822ee6f021ba6b6a766caf997f77
-        kvdarkcold = ../../../resources/darkcold/kvdarkcold;
+        kvdarkcold = pkgs.fetchFromGitHub {
+          owner = "originalseed";
+          repo = "kvdarkcold";
+          rev = "6d0bdcbbaea2822ee6f021ba6b6a766caf997f77";
+          hash = "sha256-P2XwrQcWF9GbQuaO3KwL3LtG0+ZCyTQA9amzxK/soK4=";
+        };
 
-        # Source: https://api.opendesktop.org/ocs/v1/content/download/2049257/1 (Fekete.tar.xz)
-        feketeSrc = ../../../resources/darkcold/Fekete.tar.xz;
+        # OpenDesktop returns XML with a temporary download URL, not the archive itself.
+        fetchOpenDesktop = { id, name, hash }: pkgs.fetchurl {
+          inherit name hash;
+          url = "https://api.opendesktop.org/ocs/v1/content/download/${id}/1";
+          downloadToTemp = true;
+          postFetch = ''
+            url=$(${pkgs.libxml2.bin}/bin/xmllint --xpath 'string(/ocs/data/content/downloadlink)' "$downloadedFile")
+            curl --fail --location --retry 3 --proto '=https' --proto-redir '=https' \
+              --cacert ${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt "$url" -o "$out"
+          '';
+        };
+
+        feketeSrc = fetchOpenDesktop {
+          id = "2049257";
+          name = "Fekete.tar.xz";
+          hash = "sha256-El0D03AVfLEnNUA5+nifcedRpuN/ec38sDPdBUdfEP8=";
+        };
         fekete = pkgs.runCommand "fekete-icons" { nativeBuildInputs = [ pkgs.gtk3 ]; } ''
           mkdir -p $out/share/icons
           tar -xf ${feketeSrc} -C $out/share/icons
@@ -53,8 +75,11 @@
           gtk-update-icon-cache --ignore-theme-index "$theme"
         '';
 
-        # Source: https://api.opendesktop.org/ocs/v1/content/download/999984/1 (Obsidian.tar.bz2)
-        obsidianSrc = ../../../resources/darkcold/Obsidian.tar.bz2;
+        obsidianSrc = fetchOpenDesktop {
+          id = "999984";
+          name = "Obsidian.tar.bz2";
+          hash = "sha256-PTj+h19v6ui3dy4Cz9pTD89mlHmAeRXNLBLBSdoXz7k=";
+        };
         obsidian = pkgs.runCommand "obsidian-cursors" { } ''
           mkdir -p $out/share/icons
           tar -xf ${obsidianSrc} -C $out/share/icons
