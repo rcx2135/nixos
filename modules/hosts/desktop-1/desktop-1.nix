@@ -54,6 +54,7 @@
       software.browsers
       software.editors
       software.tools
+      software.btop
       software.torrent
       software.social
       software.image
