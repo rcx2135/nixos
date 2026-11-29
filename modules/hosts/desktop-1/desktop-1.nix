@@ -50,7 +50,7 @@
       system.docker
       # system.desktop.xfce
       # system.desktop.themes.darkcold-xfce
-      system.desktop.themes.default-sway
+      system.desktop.themes.red-sway
       software.browsers
       software.editors
       software.tools

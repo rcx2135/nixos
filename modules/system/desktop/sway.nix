@@ -49,7 +49,7 @@
             bars = lib.mkDefault [
               {
                 position = "top";
-                statusCommand = "while date +'%Y-%m-%d %X NOPHONO CARES'; do sleep 1; done";
+                statusCommand = "while date +'%Y-%m-%d %X'; do sleep 1; done";
               }
             ];
 
