@@ -26,7 +26,7 @@
               biggerStreamPreview.enable = true;
               callTimer.enable = true;
               fullSearchContext.enable = true;
-              fullUserInChatbox.enable = true;
+              # fullUserInChatbox.enable = true;
               implicitRelationships.enable = true;
               dearrow.enable = true;
               youtubeAdblock.enable = true;

@@ -4,6 +4,7 @@
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 
   inputs = {
+    autolith.url = "github:lambda-symbolics/autolith";
     binary-ninja.url = "github:jchv/nix-binary-ninja";
     den.url = "github:denful/den";
     flake-file.url = "github:vic/flake-file";

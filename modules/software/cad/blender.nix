@@ -4,18 +4,22 @@
     includes = [
       (den.batteries.unfree [
         "blender"
-        "cudnn"
-        "libcurand"
-        "libcusparse"
-        "libcusolver"
+        "cccl"
+        "cuda_compat"
+        "cuda_crt"
+        "cuda_cudart"
+        "cuda_nvcc"
+        "libnvvm"
       ])
     ];
 
     homeManager =
-      { pkgs, ... }:
+      args@{ pkgs, ... }:
       {
-        home.packages = with pkgs; [
-          blender
+        home.packages = [
+          (pkgs.blender.override {
+            cudaSupport = args.osConfig.hardware.nvidia.enabled or false;
+          })
         ];
       };
   };

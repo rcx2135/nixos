@@ -14,7 +14,6 @@
       {
         environment.systemPackages = with pkgs; [
           btop-cuda
-
         ];
         hardware.graphics = {
           enable = true;
@@ -48,10 +47,7 @@
           package = config.boot.kernelPackages.nvidiaPackages.stable;
         };
 
-        nixpkgs.config = {
-          cudaSupport = true;
-          nvidia.acceptLicense = true;
-        };
+        nixpkgs.config.nvidia.acceptLicense = true;
 
         nix.settings = {
           substituters = [
