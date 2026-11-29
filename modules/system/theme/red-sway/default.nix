@@ -134,9 +134,10 @@
             };
           };
         };
-        wayland.windowManager.sway.config.bars = [
-          { command = "waybar"; }
-        ];
+        wayland.windowManager.sway.config = {
+          terminal = lib.mkDefault "alacritty";
+          bars = [ { command = "waybar"; } ];
+        };
         stylix.targets.librewolf.enable = false;
         wayland.windowManager.sway.extraConfig = ''
           blur enable
