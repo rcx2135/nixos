@@ -54,14 +54,7 @@
               "battery"
             ];
 
-            "sway/workspaces" = {
-              format = "{value} {icon}";
-              format-icons = {
-                focused = "";
-                default = "";
-                urgent = "";
-              };
-            };
+            "sway/workspaces".format = "{index}";
             tray = {
               icon-size = 21;
               spacing = 10;
