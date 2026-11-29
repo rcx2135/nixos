@@ -48,7 +48,6 @@
               "pulseaudio#outputDevice"
               "pulseaudio#inputDevice"
               "backlight"
-              "sway/language"
               "memory"
               "network"
               "battery"
@@ -113,7 +112,6 @@
               format-icons = [ "" "" "" "󰃞" "󰃝" "󰃟" "󰃠" ];
               interval = 1;
             };
-            "sway/language".format = "<span text_transform='uppercase'>{shortDescription}</span>";
             memory = {
               format = " {percentage}%";
               tooltip-format = "Memory: {used}GiB/{total}GiB\nSwap: {swapUsed}GiB/{swapTotal}GiB";
