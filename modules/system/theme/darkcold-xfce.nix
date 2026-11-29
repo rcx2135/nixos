@@ -47,16 +47,22 @@
         };
 
         # OpenDesktop returns XML with a temporary download URL, not the archive itself.
-        fetchOpenDesktop = { id, name, hash }: pkgs.fetchurl {
-          inherit name hash;
-          url = "https://api.opendesktop.org/ocs/v1/content/download/${id}/1";
-          downloadToTemp = true;
-          postFetch = ''
-            url=$(${pkgs.libxml2.bin}/bin/xmllint --xpath 'string(/ocs/data/content/downloadlink)' "$downloadedFile")
-            curl --fail --location --retry 3 --proto '=https' --proto-redir '=https' \
-              --cacert ${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt "$url" -o "$out"
-          '';
-        };
+        fetchOpenDesktop =
+          {
+            id,
+            name,
+            hash,
+          }:
+          pkgs.fetchurl {
+            inherit name hash;
+            url = "https://api.opendesktop.org/ocs/v1/content/download/${id}/1";
+            downloadToTemp = true;
+            postFetch = ''
+              url=$(${pkgs.libxml2.bin}/bin/xmllint --xpath 'string(/ocs/data/content/downloadlink)' "$downloadedFile")
+              curl --fail --location --retry 3 --proto '=https' --proto-redir '=https' \
+                --cacert ${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt "$url" -o "$out"
+            '';
+          };
 
         feketeSrc = fetchOpenDesktop {
           id = "2049257";

@@ -45,7 +45,6 @@
               border = lib.mkDefault 0;
               titlebar = lib.mkDefault false;
             };
-            output."*".bg = lib.mkDefault "${../../../resources/wallpapers/nophono.png} fill";
 
             bars = lib.mkDefault [
               {

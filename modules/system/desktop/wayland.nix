@@ -1,10 +1,18 @@
 { ... }:
 {
   den.aspects.system.desktop.wayland = {
-    nixos = {
-      xdg.portal.wlr.enable = true;
-      security.polkit.enable = true;
-    };
+    nixos =
+      { config, pkgs, ... }:
+      {
+        xdg.portal.wlr.enable = true;
+        security.polkit.enable = true;
+
+        services.greetd = {
+          enable = true;
+          useTextGreeter = true;
+          settings.default_session.command = "${pkgs.tuigreet}/bin/tuigreet --remember-session --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions";
+        };
+      };
 
     homeManager =
       { pkgs, ... }:

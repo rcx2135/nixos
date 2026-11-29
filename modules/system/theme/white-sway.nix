@@ -73,8 +73,6 @@
           cursor = "${c.base00} ${c.base08}";
         };
 
-
-
         wayland.windowManager.sway.config = {
           window = {
             border = 1;
