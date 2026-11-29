@@ -1,126 +1,65 @@
-/*https://github.com/MINISNAKE88/dots-Minisnake88/blob/main/.config/waybar/style.css*/
-
-* {
-    border: none;
-
-    font-family: "JetBrainsMono Nerd Font Propo";
-    /*FiraCode Nerd Font Mono Propo*/
-
-    font-size: 16px;
-
-    min-height: 0;
-
-    margin: 0;
-
-    padding: 0;
+#waybar {
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 18px;
 }
 
-window#waybar {
-    background-color: transparent;
-}
-
-window#waybar.hidden {
-    opacity: 0.2;
-}
-
-button {
-    box-shadow: inset 0 -3px transparent;
-
-    border: none;
-
-    border-radius: 0;
-}
-
-button:hover {
-    background: inherit;
-
-    box-shadow: inset 0 -3px #ffffff;
-}
-
-#network:hover,
-#pulseaudio:hover {
-    background-color: rgba(255, 255, 255, 0.2);
+#workspaces {
+    margin: 2px 0;
+    padding: 0 6px;
 }
 
 #workspaces button {
-    padding: 0 5px;
-
-    margin: 0 2px;
-
-    background: rgba(18, 18, 18, 0.8);
-
-    color: #e8eaed;
-
-    border-radius: 6px;
-
-    transition: all 200ms ease-in-out;
-}
-
-#workspaces button.active {
-    min-width: 50px;
-
-    background: #e8eaed;
-
-    color: #121212;
-
-    border-radius: 100px;
-
-    border: 0px;
-
-    box-shadow: none;
-}
-
-#workspaces button:hover {
-    background: rgba(255, 255, 255, 0.2);
-}
-
-#workspaces button.urgent {
-    background-color: #eb4d4b;
-
-    border-radius: 6px;
-}
-
-#clock,
-#network,
-#window,
-#workspaces {
     margin: 0 4px;
-
-    transition: all 250ms ease-in-out;
+    padding: 0 6px;
+    border-radius: 2px;
+    min-width: 0;
+    min-height: 0;
 }
 
-.modules-left > widget:first-child > #workspaces {
-    margin-left: 0;
+#tray,
+#idle_inhibitor,
+#pulseaudio,
+#cpu,
+#backlight,
+#language,
+#memory {
+    margin: 2px 4px;
 }
 
-.modules-right > widget:last-child > #workspaces {
-    margin-right: 0;
+#tray,
+#idle_inhibitor,
+#pulseaudio.outputDevice,
+#backlight,
+#language {
+    padding: 0 6px;
+}
+
+#tray,
+#backlight,
+#language {
+    border-radius: 4px;
 }
 
 #clock {
-    font-weight: 700;
-    color: #e8eaed;
+    margin: 2px 0;
+    padding: 0 10px;
+    border-radius: 11px;
 }
 
-#network.disconnected {
-    background-color: #f53c3c;
+#pulseaudio.outputDevice {
+    border-radius: 11px 0 0 11px;
 }
 
-#pulseaudio,
-#network {
-    background-color: alpha(#121212, 0.7);
-
-    color: #e8eaed;
-
-    padding: 0 5px;
-
-    margin: 0 5px;
-
-    border-radius: 5px;
+#pulseaudio.inputDevice {
+    padding-right: 6px;
+    border-radius: 0 11px 11px 0;
 }
 
-#pulseaudio.muted {
-    background-color: #90b1b1;
+#cpu {
+    min-width: 80px;
+}
 
-    color: #2a5c45;
+#memory {
+    padding: 0 4px;
+    border-radius: 0 11px 11px 0;
 }
