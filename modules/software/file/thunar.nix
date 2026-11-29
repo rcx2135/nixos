@@ -4,7 +4,12 @@
     {
       programs.thunar.enable = true;
       programs.thunar.plugins = [ pkgs.thunar-archive-plugin ];
-      environment.systemPackages = [ pkgs.xarchiver ];
+
+      environment.systemPackages = with pkgs; [
+        xarchiver
+
+      ];
+
       services.gvfs.enable = true;
       services.tumbler.enable = true;
     };

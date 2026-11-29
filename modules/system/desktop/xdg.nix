@@ -6,6 +6,11 @@
         home = config.home.homeDirectory;
       in
       {
+
+        xdg.configFile."xfce4/helpers.rc".text = ''
+           TerminalEmulator=${if config.programs.alacritty.enable then "alacritty" else "foot"}
+         '';
+
         xdg.userDirs = {
           enable = true;
           createDirectories = true;
