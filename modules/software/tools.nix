@@ -11,6 +11,7 @@
         unrar-free
         fastfetch
         gh
+        gdb
         yt-dlp
 
         nodejs_22

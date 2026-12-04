@@ -18,12 +18,24 @@
       };
     };
 
+    homeManager.wayland.windowManager.sway.config.workspaceOutputAssign = [
+      {
+        workspace = "1";
+        output = "ASUSTek COMPUTER INC XG27AQWMG W6LMTF080773";
+      }
+      {
+        workspace = "10";
+        output = "Microstep MSI MAG241C 0x000000F9";
+      }
+    ];
+
     nixos =
       { pkgs, ... }:
       {
         imports = [ ./_hardware.nix ];
         programs.sway.extraSessionCommands = ''
           export WLR_RENDERER=vulkan
+          export WLR_DRM_DEVICES=$(readlink -f /dev/dri/by-path/pci-0000:01:00.0-card)
         '';
         boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest-zen4;
         networking.hostName = "desktop-1";
@@ -48,6 +60,7 @@
       system.compatibility
       system.python
       system.docker
+      system.libvirt
       # system.desktop.xfce
       # system.desktop.themes.darkcold-xfce
       system.desktop.themes.red-sway
