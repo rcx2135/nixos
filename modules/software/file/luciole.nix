@@ -3,14 +3,9 @@
   flake-file.inputs.luciole.url = "github:noctalia-dev/luciole";
 
   den.aspects.software.file.luciole.nixos = {
-    nixos =
-      { pkgs, lib, ... }:
-      {
-        environment.systemPackages = with pkgs; [
-          luciole
+    imports = [ inputs.luciole.nixosModules.default ];
 
-        ];
-         services.gvfs.enable = true;
-      };
+    programs.luciole.enable = true;
+    services.gvfs.enable = true;
   };
 }
