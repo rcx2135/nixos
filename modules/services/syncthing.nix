@@ -1,5 +1,5 @@
 {
-  den.aspects.software.syncthing.nixos = {
+  den.aspects.services.syncthing.nixos = {
     services.syncthing = {
       enable = true;
       user = "nophono";

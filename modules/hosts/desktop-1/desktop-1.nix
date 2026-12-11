@@ -84,6 +84,7 @@
       system.fido2
       # software.vpn
       software.cad
+      services.syncthing
       #  system.audio.alc897
 
     ];
