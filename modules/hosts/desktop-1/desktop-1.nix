@@ -9,12 +9,12 @@
     homeManager.wayland.windowManager.sway.config.output = {
       "ASUSTek COMPUTER INC XG27AQWMG W6LMTF080773" = {
         mode = "2560x1440@279.961Hz";
-        pos = "1920 -230";
+        pos = "1920 0";
         hdr = "on";
       };
       "Microstep MSI MAG241C 0x000000F9" = {
         mode = "1920x1080@143.855Hz";
-        pos = "0 0";
+        pos = "0 230";
       };
     };
 
@@ -79,7 +79,7 @@
       software.re
       software.obs
       software.office
-      software.file.thunar
+      software.file.luciole
       software.crypto
       system.fido2
       # software.vpn

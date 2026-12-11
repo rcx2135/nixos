@@ -15,7 +15,7 @@
 
     user.extraGroups = [
       "wheel"
-      "docker"
+
          "libvirtd"
     ];
   };
